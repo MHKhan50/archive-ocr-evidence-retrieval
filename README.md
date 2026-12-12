@@ -1,8 +1,9 @@
-# PigeonArchive-AgentBench
+# Archive OCR Evidence Retrieval
 
-**Research branch:** `research/v0.2.0` | **Baseline:** `v0.1.0`
-
-A provenance-aware Agentic NLP benchmark for extracting and verifying historical wartime carrier-pigeon events from the First and Second World Wars.
+How much evidence does OCR noise hide when an agent or a researcher searches a digitised historical newspaper
+archive? The main study (results below) measures this on 600 nineteenth-century British Library articles with OCR
+and human transcriptions. The repository also holds the original provenance-aware agent pipeline for historical
+carrier-pigeon events (package `pigeon_archive_agentbench`, command `pigeonbench`), which this study grew out of.
 
 ## Research objective
 
@@ -118,18 +119,15 @@ The corpus contains six researcher-written summaries linked to institutional sou
 - Smithsonian National Museum of American History: https://americanhistory.si.edu/press/fact-sheets/cher-ami-fact-sheet-century-myth-and-public-memory
 - U.S. Naval History and Heritage Command: https://www.history.navy.mil/browse-by-topic/exploration-and-innovation/navy-pigeons.html
 
-## Suggested paper title
-
-*PigeonArchive-AgentBench: A Provenance-Aware Agentic NLP Benchmark for Historical Wartime Communication Event Extraction and Evidence Verification*
-
 ## How to cite
 
 ```bibtex
-@software{hussain2026pigeonarchive,
+@software{hussain2026archiveocr,
   author = {Hussain, Muzammal},
-  title  = {{PigeonArchive-AgentBench: provenance-aware extraction and verification of historical carrier-pigeon events}},
+  title  = {{Archive OCR Evidence Retrieval: what OCR noise costs evidence search in a historical newspaper archive}},
   year   = {2026},
-  url    = {https://github.com/MHKhan50/pigeon-archive-agentbench}
+  version = {0.3.0},
+  url    = {https://github.com/MHKhan50/archive-ocr-evidence-retrieval}
 }
 ```
 
