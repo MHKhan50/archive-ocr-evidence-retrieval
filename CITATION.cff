@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "PigeonArchive-AgentBench: provenance-aware extraction and verification of historical carrier-pigeon events"
-version: 0.2.0
-date-released: 2026-11-25
+version: 0.3.0
+date-released: 2026-12-12
 type: software
 license: MIT
 repository-code: "https://github.com/MHKhan50/pigeon-archive-agentbench"
@@ -11,7 +11,18 @@ authors:
     given-names: Muzammal
     affiliation: "Independent researcher, Glasgow, United Kingdom"
     orcid: "https://orcid.org/0009-0001-2570-5686"
+abstract: >-
+  Evidence retrieval for claims in a digitised newspaper archive, measured on BLN600 (600 nineteenth-century British
+  Library articles with OCR and human transcriptions; 2,388 lookups over 2,671 passages). Exact phrase search finds a
+  quoted line in its own OCR passage only 15% of the time (1% in the noisiest quarter), and all four rare keywords 50%
+  of the time. BM25 still ranks the right passage first for 96% of quotes and 88% of keyword lookups; character
+  n-grams do not beat it, and a small dense encoder (MiniLM) is far weaker and loses four times as much to OCR noise.
 keywords:
+  - OCR
+  - information retrieval
+  - digital archives
+  - historical newspapers
+  - BM25
   - historical NLP
   - information extraction
   - claim verification

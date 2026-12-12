@@ -19,6 +19,54 @@ This is historical-document analysis only, not a military operational tool.
 5. **Provenance auditor:** checks source references for evidence and extracted events.
 6. **Orchestrator:** coordinates agents and produces JSON output and an inspectable trace.
 
+## Results: what OCR noise costs evidence retrieval in a newspaper archive
+
+**Question.** The archive retrieval agent looks up passages for a claim in digitised text. In real archives that text
+is machine OCR, not a clean transcription. How much evidence does the OCR hide, and from which kind of search?
+
+**Data.** BLN600 (Booth, Thomas and Gaizauskas, LREC-COLING 2024): 600 nineteenth-century British Library newspaper
+articles with Gale's OCR and a human transcription, aligned line by line (12,166 lines; line table from Thomas et al.,
+EMNLP Findings 2026, downloaded at run time and not redistributed). Lines are grouped into 2,671 passages of five
+lines, built once from the OCR and once from the transcription. Median passage character error rate (CER) is 4.0%
+(quartiles 2.2%, 4.0%, 8.3%).
+
+**Method.** 2,388 lookups (up to 4 per article), taken from the clean side: a *quote* (one transcribed line of at least
+8 words) and *keywords* (the 4 rarest content words of that line). The task is to find the passage holding the line,
+searching either the clean or the OCR passages. Retrievers: BM25, word TF-IDF, character 3-5-gram TF-IDF, a dense
+encoder (all-MiniLM-L6-v2), and exact search (the phrase for quotes; all keywords present for keywords), the default
+in many archive interfaces. 95% intervals from 1,000 resamples of articles. Code: `ocr_study/ocr_study.py`; Kaggle
+notebook `notebooks/archive_ocr_retrieval_cpu.ipynb`; numbers in `ocr_study/results/summary.json`.
+
+![Recall on clean vs OCR text, and by OCR quality](ocr_study/results/ocr_retrieval.png)
+
+| Search | Quote, clean | Quote, OCR | Keywords, clean | Keywords, OCR | Keywords, OCR, worst CER quartile |
+|---|---|---|---|---|---|
+| Exact (found) | 100% | **15.2%** (13.6-16.9) | 100% | **50.3%** (47.8-52.7) | 22.1% |
+| BM25, recall@1 | 98.8% | 95.7% (94.6-96.6) | 97.8% | 88.3% (86.8-89.8) | 71.2% |
+| TF-IDF words | 97.0% | 91.2% | 95.2% | 82.0% | 60.0% |
+| TF-IDF characters | 95.9% | 92.8% | 91.5% | 83.5% | 64.5% |
+| Dense (MiniLM) | 66.9% | 54.0% | 34.3% | 24.7% | 18.3% |
+
+**Findings.**
+
+1. **Exact search hides most of the evidence.** A quoted line is found word for word in its own OCR passage only 15%
+   of the time, and in the worst quarter of passages (CER above 8%) only 1%. Asking for all four keywords finds the
+   passage half the time. An archive user, or an agent, that searches exactly and finds nothing has learned almost
+   nothing about whether the evidence exists.
+2. **Ranked lexical search absorbs most of the damage.** BM25 still puts the right passage first for 95.7% of quotes
+   on OCR text (a drop of 3.1 points, 2.2-4.1), and 88% of keyword lookups. The loss is concentrated in the worst
+   quarter of passages, where keyword recall falls to 71%.
+3. **Character n-grams do not beat BM25.** They lose less than word TF-IDF (keywords: 8.0 vs 13.2 points), but BM25
+   stays ahead on OCR text in every CER quartile.
+4. **A small general-purpose dense encoder is the wrong tool here.** MiniLM finds the right passage first for only 67%
+   of quotes even on clean text, and loses 12.9 points on OCR (11.1-14.7), four times the BM25 drop. Finding a
+   passage from its own words, among many similar crime reports, is a lexical task.
+
+**Limits.** One corpus: London crime reporting from one newspaper collection and one commercial OCR engine. Lookups
+come from the documents themselves, so they are easier than real research questions, which paraphrase. Passages are
+fixed five-line windows. The dense model is one small encoder, not tuned for historical English or retrieval at this
+grain. The carrier-pigeon corpus in `data/` (six summaries) is not part of this study.
+
 ## Quick start
 
 Python 3.9 or later:
