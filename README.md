@@ -1,5 +1,7 @@
 # Archive OCR Evidence Retrieval
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136134.svg)](https://doi.org/10.5281/zenodo.25136134)
+
 How much evidence does OCR noise hide when an agent or a researcher searches a digitised historical newspaper
 archive? The main study (results below) measures this on 600 nineteenth-century British Library articles with OCR
 and human transcriptions. The repository also holds the original provenance-aware agent pipeline for historical
