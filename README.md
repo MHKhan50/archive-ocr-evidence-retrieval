@@ -133,12 +133,12 @@ The corpus contains six researcher-written summaries linked to institutional sou
 }
 ```
 
-## Author
-
-Muzammal Hussain, independent researcher, Glasgow, United Kingdom.
-ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)
-
 ## Licence
 
 MIT. See `LICENSE`.
 
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
