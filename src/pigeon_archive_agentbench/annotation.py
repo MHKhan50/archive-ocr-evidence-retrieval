@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set
 
 from pigeon_archive_agentbench.corpus import DOCUMENTS
-
 
 COMMUNICATION_ROLES = {
     "message_delivery",
@@ -100,29 +99,18 @@ def validate_annotation(
 
         if isinstance(record["evidence_text"], str) and end > start:
             if end - start != len(record["evidence_text"]):
-                errors.append(
-                    "Evidence offsets do not match the evidence_text length."
-                )
+                errors.append("Evidence offsets do not match the evidence_text length.")
 
             source_id = record["source_id"]
-            source = (
-                (source_texts or {}).get(source_id)
-                if isinstance(source_id, str)
-                else None
-            )
+            source = (source_texts or {}).get(source_id) if isinstance(source_id, str) else None
             if source is not None:
                 if end > len(source):
                     errors.append("Evidence span exceeds the source text length.")
                 elif source[start:end] != record["evidence_text"]:
-                    errors.append(
-                        "evidence_text does not match the source text at the "
-                        "specified offsets."
-                    )
+                    errors.append("evidence_text does not match the source text at the specified offsets.")
 
     date_value = record["date"]
-    if date_value is not None and (
-        not isinstance(date_value, str) or not date_value.strip()
-    ):
+    if date_value is not None and (not isinstance(date_value, str) or not date_value.strip()):
         errors.append("date must be a non-empty string or null.")
 
     date_status = record["date_status"]
@@ -134,36 +122,20 @@ def validate_annotation(
 
     for field in ("force_service", "location", "event_action", "event_outcome"):
         value = record[field]
-        if value is not None and (
-            not isinstance(value, str) or not value.strip()
-        ):
+        if value is not None and (not isinstance(value, str) or not value.strip()):
             errors.append("{} must be a non-empty string or null.".format(field))
 
     communication_role = record["communication_role"]
-    if (
-        not isinstance(communication_role, str)
-        or communication_role not in COMMUNICATION_ROLES
-    ):
-        errors.append(
-            "communication_role must be one of: "
-            + ", ".join(sorted(COMMUNICATION_ROLES))
-        )
+    if not isinstance(communication_role, str) or communication_role not in COMMUNICATION_ROLES:
+        errors.append("communication_role must be one of: " + ", ".join(sorted(COMMUNICATION_ROLES)))
 
     confidence = record["confidence"]
     if not isinstance(confidence, str) or confidence not in CONFIDENCE_LEVELS:
-        errors.append(
-            "confidence must be one of: " + ", ".join(sorted(CONFIDENCE_LEVELS))
-        )
+        errors.append("confidence must be one of: " + ", ".join(sorted(CONFIDENCE_LEVELS)))
 
     annotation_status = record["annotation_status"]
-    if (
-        not isinstance(annotation_status, str)
-        or annotation_status not in ANNOTATION_STATUSES
-    ):
-        errors.append(
-            "annotation_status must be one of: "
-            + ", ".join(sorted(ANNOTATION_STATUSES))
-        )
+    if not isinstance(annotation_status, str) or annotation_status not in ANNOTATION_STATUSES:
+        errors.append("annotation_status must be one of: " + ", ".join(sorted(ANNOTATION_STATUSES)))
 
     note = record["uncertainty_note"]
     if note is not None and not isinstance(note, str):
@@ -199,25 +171,15 @@ def load_jsonl(
             try:
                 record = json.loads(line)
             except json.JSONDecodeError as exc:
-                raise ValueError(
-                    "Invalid JSON on line {}: {}".format(line_number, exc)
-                ) from exc
+                raise ValueError("Invalid JSON on line {}: {}".format(line_number, exc)) from exc
 
             errors = validate_annotation(record, source_texts)
             if errors:
-                raise ValueError(
-                    "Invalid annotation on line {}: {}".format(
-                        line_number, "; ".join(errors)
-                    )
-                )
+                raise ValueError("Invalid annotation on line {}: {}".format(line_number, "; ".join(errors)))
 
             event_id = record["event_id"]
             if event_id in seen_event_ids:
-                raise ValueError(
-                    "Duplicate event_id {!r} on line {}.".format(
-                        event_id, line_number
-                    )
-                )
+                raise ValueError("Duplicate event_id {!r} on line {}.".format(event_id, line_number))
 
             seen_event_ids.add(event_id)
             records.append(record)

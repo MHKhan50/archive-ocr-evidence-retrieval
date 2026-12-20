@@ -1,5 +1,7 @@
 # Archive OCR Evidence Retrieval
 
+[![CI](https://github.com/MHKhan50/archive-ocr-evidence-retrieval/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/archive-ocr-evidence-retrieval/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136134.svg)](https://doi.org/10.5281/zenodo.25136134)
 
 How much evidence does OCR noise hide when an agent or a researcher searches a digitised historical newspaper
@@ -136,6 +138,18 @@ The corpus contains six researcher-written summaries linked to institutional sou
 ## Licence
 
 MIT. See `LICENSE`.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # pigeonbench --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

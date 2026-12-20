@@ -35,11 +35,7 @@ def main():
         try:
             records = validate_jsonl(args.path)
 
-            schema_path = (
-                Path(__file__).resolve().parent
-                / "schemas"
-                / "annotation.schema.json"
-            )
+            schema_path = Path(__file__).resolve().parent / "schemas" / "annotation.schema.json"
             with schema_path.open("r", encoding="utf-8") as handle:
                 schema = json.load(handle)
 
@@ -49,9 +45,7 @@ def main():
             errors = []
             for index, record in enumerate(records, start=1):
                 for error in validator.iter_errors(record):
-                    errors.append(
-                        "Record {}: {}".format(index, error.message)
-                    )
+                    errors.append("Record {}: {}".format(index, error.message))
 
             if errors:
                 print(
@@ -89,9 +83,7 @@ def main():
     elif args.command == "extract":
         result = agent.extract_all()
     else:
-        result = agent.verify(
-            "British forces used carrier pigeons to send messages from front-line units."
-        )
+        result = agent.verify("British forces used carrier pigeons to send messages from front-line units.")
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0

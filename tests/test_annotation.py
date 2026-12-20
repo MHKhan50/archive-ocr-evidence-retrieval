@@ -106,11 +106,7 @@ def load_annotation_schema():
     from pathlib import Path
 
     schema_path = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "pigeon_archive_agentbench"
-        / "schemas"
-        / "annotation.schema.json"
+        Path(__file__).resolve().parents[1] / "src" / "pigeon_archive_agentbench" / "schemas" / "annotation.schema.json"
     )
     return json.loads(schema_path.read_text(encoding="utf-8"))
 
@@ -153,10 +149,7 @@ def test_schema_rejects_invalid_communication_role():
     validator = Draft202012Validator(load_annotation_schema())
     errors = list(validator.iter_errors(record))
 
-    assert any(
-        error.path and error.path[-1] == "communication_role"
-        for error in errors
-    )
+    assert any(error.path and error.path[-1] == "communication_role" for error in errors)
 
 
 def test_schema_rejects_undefined_properties():
@@ -180,11 +173,7 @@ def test_schema_rejects_negative_evidence_offsets():
     validator = Draft202012Validator(load_annotation_schema())
     errors = list(validator.iter_errors(record))
 
-    assert any(
-        error.path and error.path[-1] == "evidence_start"
-        for error in errors
-    )
-
+    assert any(error.path and error.path[-1] == "evidence_start" for error in errors)
 
 
 @pytest.mark.parametrize(

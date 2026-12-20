@@ -1,7 +1,7 @@
 import json
 
-from pigeon_archive_agentbench.cli import main
 from pigeon_archive_agentbench.annotation import corpus_source_texts
+from pigeon_archive_agentbench.cli import main
 
 
 def valid_record():
@@ -34,9 +34,7 @@ def valid_record():
 def test_cli_accepts_empty_annotation_file(tmp_path, monkeypatch, capsys):
     path = tmp_path / "empty.jsonl"
     path.write_text("", encoding="utf-8")
-    monkeypatch.setattr(
-        "sys.argv", ["pigeonbench", "validate-annotations", str(path)]
-    )
+    monkeypatch.setattr("sys.argv", ["pigeonbench", "validate-annotations", str(path)])
 
     assert main() == 0
     output = json.loads(capsys.readouterr().out)
@@ -47,9 +45,7 @@ def test_cli_accepts_empty_annotation_file(tmp_path, monkeypatch, capsys):
 def test_cli_accepts_valid_annotation(tmp_path, monkeypatch, capsys):
     path = tmp_path / "valid.jsonl"
     path.write_text(json.dumps(valid_record()) + "\n", encoding="utf-8")
-    monkeypatch.setattr(
-        "sys.argv", ["pigeonbench", "validate-annotations", str(path)]
-    )
+    monkeypatch.setattr("sys.argv", ["pigeonbench", "validate-annotations", str(path)])
 
     assert main() == 0
     output = json.loads(capsys.readouterr().out)
@@ -62,9 +58,7 @@ def test_cli_rejects_invalid_annotation(tmp_path, monkeypatch, capsys):
     record["communication_role"] = "invalid_role"
     path = tmp_path / "invalid.jsonl"
     path.write_text(json.dumps(record) + "\n", encoding="utf-8")
-    monkeypatch.setattr(
-        "sys.argv", ["pigeonbench", "validate-annotations", str(path)]
-    )
+    monkeypatch.setattr("sys.argv", ["pigeonbench", "validate-annotations", str(path)])
 
     assert main() == 1
     output = capsys.readouterr()
@@ -73,9 +67,7 @@ def test_cli_rejects_invalid_annotation(tmp_path, monkeypatch, capsys):
 
 def test_cli_reports_missing_annotation_file(tmp_path, monkeypatch, capsys):
     path = tmp_path / "missing.jsonl"
-    monkeypatch.setattr(
-        "sys.argv", ["pigeonbench", "validate-annotations", str(path)]
-    )
+    monkeypatch.setattr("sys.argv", ["pigeonbench", "validate-annotations", str(path)])
 
     assert main() == 1
     output = capsys.readouterr()
