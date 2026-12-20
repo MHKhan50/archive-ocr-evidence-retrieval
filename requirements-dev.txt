@@ -1,0 +1,9 @@
+# Extra packages for the research studies and tests in this repository.
+matplotlib
+numpy
+pandas
+pytest
+ruff
+
+# Optional, only to re-run the full studies (large downloads; tests do not need them):
+# sentence-transformers
